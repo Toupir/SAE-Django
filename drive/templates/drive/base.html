@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestion Drive{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'drive/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <h1>Gestion Drive</h1>
+            <nav class="main-nav">
+                <a href="{% url 'drive:accueil' %}">Accueil</a>
+                <a href="{% url 'drive:liste_categories' %}">Catégories</a>
+                <a href="{% url 'drive:liste_produits' %}">Produits</a>
+                <a href="{% url 'drive:liste_clients' %}">Clients</a>
+                <a href="{% url 'drive:liste_commandes' %}">Commandes</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-content">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

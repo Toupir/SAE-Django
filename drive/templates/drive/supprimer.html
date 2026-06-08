@@ -1,0 +1,14 @@
+{% extends 'drive/base.html' %}
+
+{% block title %}{{ titre }} - Gestion Drive{% endblock %}
+
+{% block content %}
+<h2>{{ titre }}</h2>
+
+<form method="post" class="form-box">
+    {% csrf_token %}
+    <p>Voulez-vous vraiment supprimer "{{ objet }}" ?</p>
+    <button class="btn danger" type="submit">Confirmer la suppression</button>
+    <a class="btn secondary" href="{% url 'drive:liste_categories' %}">Annuler</a>
+</form>
+{% endblock %}

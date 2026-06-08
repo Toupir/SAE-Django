@@ -1,0 +1,187 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f7fa;
+    color: #243142;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.container {
+    width: min(100% - 32px, 1050px);
+    margin: 0 auto;
+}
+
+.site-header {
+    background: #23415f;
+    color: #ffffff;
+    padding: 18px 0;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.main-nav a:hover {
+    background: #2f587f;
+}
+
+.page-content {
+    padding: 32px 0;
+}
+
+h2 {
+    margin-top: 0;
+    color: #1d3349;
+}
+
+.intro,
+.form-box {
+    background: #ffffff;
+    border: 1px solid #d8e0e8;
+    border-radius: 8px;
+    padding: 22px;
+}
+
+.page-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border: 1px solid #d8e0e8;
+    margin-top: 16px;
+}
+
+th,
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #d8e0e8;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #e9f0f6;
+    color: #1d3349;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+.actions a,
+.danger-link {
+    margin-right: 10px;
+}
+
+a {
+    color: #1f6fb2;
+}
+
+.danger-link {
+    color: #b02a37;
+}
+
+.btn {
+    display: inline-block;
+    border: 0;
+    border-radius: 6px;
+    background: #2f7d4f;
+    color: #ffffff;
+    cursor: pointer;
+    font: inherit;
+    padding: 10px 14px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #25663f;
+}
+
+.btn.secondary {
+    background: #6c757d;
+}
+
+.btn.secondary:hover {
+    background: #596168;
+}
+
+.btn.danger {
+    background: #b02a37;
+}
+
+.btn.danger:hover {
+    background: #8f202b;
+}
+
+.form-box p {
+    margin: 0 0 16px;
+}
+
+.form-box label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    border: 1px solid #b8c3cf;
+    border-radius: 6px;
+    font: inherit;
+    padding: 9px 10px;
+}
+
+textarea {
+    min-height: 110px;
+}
+
+@media (max-width: 700px) {
+    .header-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}

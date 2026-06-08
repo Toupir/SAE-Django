@@ -1,0 +1,32 @@
+{% extends 'drive/base.html' %}
+
+{% block title %}Produits - Gestion Drive{% endblock %}
+
+{% block content %}
+<h2>Produits</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Marque</th>
+            <th>Prix</th>
+            <th>Catégorie</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for produit in produits %}
+        <tr>
+            <td>{{ produit.nom }}</td>
+            <td>{{ produit.marque }}</td>
+            <td>{{ produit.prix }} €</td>
+            <td>{{ produit.categorie.nom }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">Aucun produit enregistré.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

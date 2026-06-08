@@ -1,0 +1,30 @@
+{% extends 'drive/base.html' %}
+
+{% block title %}Commandes - Gestion Drive{% endblock %}
+
+{% block content %}
+<h2>Commandes</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Numéro commande</th>
+            <th>Client</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for commande in commandes %}
+        <tr>
+            <td>{{ commande.numero_commande }}</td>
+            <td>{{ commande.client }}</td>
+            <td>{{ commande.date }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="3">Aucune commande enregistrée.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
