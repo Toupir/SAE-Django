@@ -1,62 +1,56 @@
 {% extends "boutique/base.html" %}
-{% block title %}{{ client }} – Drive Market{% endblock %}
+{% block title %}{{ client }} — Drive Market{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h2><i class="bi bi-person"></i> {{ client }}</h2>
-  <div>
-    <a href="{% url 'boutique:client_update' client.pk %}" class="btn btn-outline-primary btn-sm">
-      <i class="bi bi-pencil"></i> Modifier
-    </a>
-    <a href="{% url 'boutique:client_list' %}" class="btn btn-outline-secondary btn-sm">
-      <i class="bi bi-arrow-left"></i> Retour
-    </a>
-  </div>
-</div>
 
-<div class="row g-3 mb-4">
-  <div class="col-md-4">
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <h5 class="card-title">Informations</h5>
-        <p><strong>Numéro client :</strong> {{ client.pk }}</p>
-        <p><strong>Nom :</strong> {{ client.nom }}</p>
-        <p><strong>Prénom :</strong> {{ client.prenom }}</p>
-        <p><strong>Inscrit le :</strong> {{ client.date_inscription }}</p>
-        <p><strong>Adresse :</strong><br>{{ client.adresse }}</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-8">
-    <div class="card shadow-sm">
-      <div class="card-header d-flex justify-content-between align-items-center">
-        <span><i class="bi bi-cart3"></i> Commandes ({{ commandes|length }})</span>
-        <a href="{% url 'boutique:commande_create' %}" class="btn btn-sm btn-success">
-          + Nouvelle commande
-        </a>
-      </div>
-      <ul class="list-group list-group-flush">
-        {% for commande in commandes %}
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-          <div>
-            <strong>Commande #{{ commande.pk }}</strong> – {{ commande.date }}
-            <br>
-            <small class="text-muted">
-              {{ commande.lignes.count }} article(s)
-            </small>
-          </div>
-          <div>
-            <span class="badge bg-success me-2">{{ commande.total|floatformat:2 }} €</span>
-            <a href="{% url 'boutique:commande_detail' commande.pk %}" class="btn btn-sm btn-outline-secondary">
-              <i class="bi bi-eye"></i>
-            </a>
-          </div>
-        </li>
-        {% empty %}
-        <li class="list-group-item text-muted">Aucune commande.</li>
-        {% endfor %}
-      </ul>
-    </div>
-  </div>
-</div>
+<h1>Client : {{ client }}</h1>
+
+<p>
+  <a href="{% url 'boutique:client_update' client.pk %}">Modifier</a> |
+  <a href="{% url 'boutique:client_delete' client.pk %}">Supprimer</a> |
+  <a href="{% url 'boutique:client_list' %}">Retour à la liste</a>
+</p>
+
+<h2>Informations</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr><th>N° client</th><td>{{ client.pk }}</td></tr>
+  <tr><th>Nom</th><td>{{ client.nom }}</td></tr>
+  <tr><th>Prénom</th><td>{{ client.prenom }}</td></tr>
+  <tr><th>Date d'inscription</th><td>{{ client.date_inscription }}</td></tr>
+  <tr><th>Adresse</th><td>{{ client.adresse }}</td></tr>
+</table>
+
+<h2>Commandes</h2>
+<p><a href="{% url 'boutique:commande_create' %}">+ Nouvelle commande</a></p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>N° commande</th>
+      <th>Date</th>
+      <th>Nb articles</th>
+      <th>Total</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for commande in commandes %}
+    <tr>
+      <td>{{ commande.pk }}</td>
+      <td>{{ commande.date }}</td>
+      <td>{{ commande.lignes.count }}</td>
+      <td>{{ commande.total }} €</td>
+      <td>
+        <a href="{% url 'boutique:commande_detail' commande.pk %}">Voir</a> |
+        <a href="{% url 'boutique:commande_fiche' commande.pk %}">Fiche</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5">Aucune commande pour ce client.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
 {% endblock %}

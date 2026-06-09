@@ -1,65 +1,61 @@
 {% extends "boutique/base.html" %}
-{% block title %}Commande #{{ commande.pk }} – Drive Market{% endblock %}
+{% block title %}Commande #{{ commande.pk }} — Drive Market{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h2>Commande #{{ commande.pk }}</h2>
-  <div class="d-flex gap-2">
-    <a href="{% url 'boutique:commande_fiche' commande.pk %}" class="btn btn-outline-secondary btn-sm">
-      <i class="bi bi-printer"></i> Fiche
-    </a>
-    <a href="{% url 'boutique:commande_update' commande.pk %}" class="btn btn-outline-primary btn-sm">
-      <i class="bi bi-pencil"></i> Modifier
-    </a>
-    <a href="{% url 'boutique:commande_list' %}" class="btn btn-outline-secondary btn-sm">
-      <i class="bi bi-arrow-left"></i> Retour
-    </a>
-  </div>
-</div>
 
-<div class="row g-3">
-  <div class="col-md-4">
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <h5 class="card-title">Informations</h5>
-        <p><strong>Client :</strong>
-          <a href="{% url 'boutique:client_detail' commande.client.pk %}">{{ commande.client }}</a>
-        </p>
-        <p><strong>Date :</strong> {{ commande.date }}</p>
-        <p class="fs-5 fw-bold text-success">Total : {{ commande.total|floatformat:2 }} €</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-8">
-    <div class="card shadow-sm">
-      <div class="card-header"><strong>Produits</strong></div>
-      <table class="table mb-0">
-        <thead class="table-light">
-          <tr>
-            <th>Produit</th>
-            <th>Prix unitaire</th>
-            <th>Quantité</th>
-            <th class="text-end">Sous-total</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for ligne in commande.lignes.all %}
-          <tr>
-            <td>{{ ligne.produit }}</td>
-            <td>{{ ligne.produit.prix|floatformat:2 }} €</td>
-            <td>{{ ligne.quantite }}</td>
-            <td class="text-end">{{ ligne.sous_total|floatformat:2 }} €</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-        <tfoot>
-          <tr class="table-success">
-            <td colspan="3" class="text-end fw-bold">TOTAL</td>
-            <td class="text-end fw-bold">{{ commande.total|floatformat:2 }} €</td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
-  </div>
-</div>
+<h1>Commande #{{ commande.pk }}</h1>
+
+<p>
+  <a href="{% url 'boutique:commande_fiche' commande.pk %}">Fiche imprimable</a> |
+  <a href="{% url 'boutique:commande_update' commande.pk %}">Modifier</a> |
+  <a href="{% url 'boutique:commande_delete' commande.pk %}">Supprimer</a> |
+  <a href="{% url 'boutique:commande_list' %}">Retour à la liste</a>
+</p>
+
+<h2>Informations</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr>
+    <th>N° commande</th>
+    <td>{{ commande.pk }}</td>
+  </tr>
+  <tr>
+    <th>Client</th>
+    <td><a href="{% url 'boutique:client_detail' commande.client.pk %}">{{ commande.client }}</a></td>
+  </tr>
+  <tr>
+    <th>Date</th>
+    <td>{{ commande.date }}</td>
+  </tr>
+</table>
+
+<h2>Produits</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Produit</th>
+      <th>Marque</th>
+      <th>Prix unitaire</th>
+      <th>Quantité</th>
+      <th>Sous-total</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for ligne in commande.lignes.all %}
+    <tr>
+      <td>{{ ligne.produit.nom }}</td>
+      <td>{{ ligne.produit.marque }}</td>
+      <td>{{ ligne.produit.prix }} €</td>
+      <td>{{ ligne.quantite }}</td>
+      <td>{{ ligne.sous_total }} €</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr>
+      <th colspan="4" align="right">TOTAL</th>
+      <td><strong>{{ commande.total }} €</strong></td>
+    </tr>
+  </tfoot>
+</table>
+
 {% endblock %}

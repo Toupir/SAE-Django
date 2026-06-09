@@ -1,0 +1,52 @@
+{% extends 'boutique/base.html' %}
+{% block title %}Fiche commande #{{ commande.pk }}{% endblock %}
+{% block content %}
+
+<p>
+  <button onclick="window.print()">Imprimer</button>
+  <a href="{% url 'commande_detail' commande.pk %}">Retour</a>
+</p>
+
+<h1>Fiche de commande</h1>
+<h2>Gestion Drive</h2>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr><th>N° commande</th><td>{{ commande.pk }}</td></tr>
+  <tr><th>Date</th><td>{{ commande.date }}</td></tr>
+  <tr><th>Client</th><td>{{ commande.client }}</td></tr>
+  <tr><th>Adresse</th><td>{{ commande.client.adresse }}</td></tr>
+</table>
+
+<h2>Produits commandés</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Produit</th>
+      <th>Marque</th>
+      <th>Quantité</th>
+      <th>Prix unitaire</th>
+      <th>Sous-total</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for ligne in commande.lignes.all %}
+    <tr>
+      <td>{{ ligne.produit.nom }}</td>
+      <td>{{ ligne.produit.marque }}</td>
+      <td>{{ ligne.quantite }}</td>
+      <td>{{ ligne.produit.prix }} €</td>
+      <td>{{ ligne.sous_total }} €</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr>
+      <th colspan="4" align="right">TOTAL TTC</th>
+      <td><strong>{{ commande.total }} €</strong></td>
+    </tr>
+  </tfoot>
+</table>
+
+<p>Merci pour votre commande.</p>
+
+{% endblock %}

@@ -1,56 +1,45 @@
 {% extends "boutique/base.html" %}
-{% block title %}Commandes – Drive Market{% endblock %}
+{% block title %}Commandes — Drive Market{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h2><i class="bi bi-cart3"></i> Commandes</h2>
-  <a href="{% url 'boutique:commande_create' %}" class="btn btn-success">
-    <i class="bi bi-cart-plus"></i> Nouvelle commande
-  </a>
-</div>
 
-<div class="card shadow-sm">
-  <div class="table-responsive">
-    <table class="table table-hover mb-0">
-      <thead class="table-success">
-        <tr>
-          <th>#</th>
-          <th>Client</th>
-          <th>Date</th>
-          <th>Articles</th>
-          <th class="text-end">Total</th>
-          <th class="text-end">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for commande in commandes %}
-        <tr>
-          <td>{{ commande.pk }}</td>
-          <td>
-            <a href="{% url 'boutique:client_detail' commande.client.pk %}">
-              {{ commande.client }}
-            </a>
-          </td>
-          <td>{{ commande.date }}</td>
-          <td>{{ commande.lignes.count }}</td>
-          <td class="text-end fw-semibold">{{ commande.total|floatformat:2 }} €</td>
-          <td class="text-end">
-            <a href="{% url 'boutique:commande_fiche' commande.pk %}" class="btn btn-sm btn-outline-secondary" title="Fiche">
-              <i class="bi bi-file-earmark-text"></i>
-            </a>
-            <a href="{% url 'boutique:commande_update' commande.pk %}" class="btn btn-sm btn-outline-primary" title="Modifier">
-              <i class="bi bi-pencil"></i>
-            </a>
-            <a href="{% url 'boutique:commande_delete' commande.pk %}" class="btn btn-sm btn-outline-danger" title="Supprimer">
-              <i class="bi bi-trash"></i>
-            </a>
-          </td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="6" class="text-center text-muted">Aucune commande.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</div>
+<h1>Liste des commandes</h1>
+<p><a href="{% url 'boutique:commande_create' %}">+ Nouvelle commande</a></p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>N° commande</th>
+      <th>Client</th>
+      <th>Date</th>
+      <th>Nb articles</th>
+      <th>Total</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for commande in commandes %}
+    <tr>
+      <td>{{ commande.pk }}</td>
+      <td>
+        <a href="{% url 'boutique:client_detail' commande.client.pk %}">{{ commande.client }}</a>
+      </td>
+      <td>{{ commande.date }}</td>
+      <td>{{ commande.lignes.count }}</td>
+      <td>{{ commande.total }} €</td>
+      <td>
+        <a href="{% url 'boutique:commande_detail' commande.pk %}">Voir</a> |
+        <a href="{% url 'boutique:commande_fiche' commande.pk %}">Fiche</a> |
+        <a href="{% url 'boutique:commande_update' commande.pk %}">Modifier</a> |
+        <a href="{% url 'boutique:commande_delete' commande.pk %}">Supprimer</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6">Aucune commande enregistrée.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
 {% endblock %}

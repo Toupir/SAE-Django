@@ -2,36 +2,30 @@ from django.contrib import admin
 from .models import Categorie, Produit, Client, Commande, LigneCommande
 
 
-# ── LigneCommande en inline dans Commande ──
 class LigneCommandeInline(admin.TabularInline):
     model = LigneCommande
     extra = 1
-    min_num = 1
 
 
 @admin.register(Categorie)
 class CategorieAdmin(admin.ModelAdmin):
-    list_display = ('id', 'nom')
-    search_fields = ('nom',)
+    list_display = ('id_categorie', 'nom')
 
 
 @admin.register(Produit)
 class ProduitAdmin(admin.ModelAdmin):
-    list_display = ('id', 'nom', 'marque', 'prix', 'categorie', 'date_peremption')
-    list_filter = ('categorie',)
-    search_fields = ('nom', 'marque')
+    list_display = ('id_produit', 'nom', 'marque', 'prix', 'id_categorie')
+    list_filter = ('id_categorie',)
 
 
 @admin.register(Client)
 class ClientAdmin(admin.ModelAdmin):
-    list_display = ('id', 'nom', 'prenom', 'date_inscription')
-    search_fields = ('nom', 'prenom')
+    list_display = ('pk', 'nom', 'prenom', 'date_inscription')
 
 
 @admin.register(Commande)
 class CommandeAdmin(admin.ModelAdmin):
-    list_display = ('id', 'client', 'date')
-    list_filter = ('date',)
+    list_display = ('pk', 'client', 'date')
     inlines = [LigneCommandeInline]
 
 
