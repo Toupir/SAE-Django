@@ -1,0 +1,60 @@
+{% extends "boutique/base.html" %}
+{% block title %}Produits — Drive Market{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <h1 class="page-title">📦 Produits</h1>
+    <div class="actions">
+      <a href="{% url 'boutique:produit_import' %}" class="btn btn-secondary">📥 Import CSV</a>
+      <a href="{% url 'boutique:produit_create' %}" class="btn btn-primary">+ Nouveau produit</a>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <label>Filtrer par catégorie :</label>
+    <form method="get" style="display:flex;gap:.5rem;align-items:center">
+      <select name="categorie" class="form-select" onchange="this.form.submit()" style="width:auto">
+        <option value="">— Toutes —</option>
+        {% for cat in categories %}
+          <option value="{{ cat.pk }}" {% if cat_filtre == cat.pk|stringformat:"s" %}selected{% endif %}>{{ cat.nom }}</option>
+        {% endfor %}
+      </select>
+      {% if cat_filtre %}<a href="{% url 'boutique:produit_list' %}" class="btn btn-secondary btn-sm">✕ Effacer</a>{% endif %}
+    </form>
+  </div>
+
+  {% if produits %}
+  <div class="produits-grid">
+    {% for produit in produits %}
+    <div class="produit-card" style="cursor:default">
+      <a href="{% url 'boutique:produit_detail' produit.pk %}" style="text-decoration:none;color:inherit">
+        {% if produit.photo %}
+          <img src="{{ produit.photo.url }}" alt="{{ produit.nom }}">
+        {% else %}
+          <div class="produit-card-no-img">📦</div>
+        {% endif %}
+        <div class="produit-card-body">
+          <h3>{{ produit.nom }}</h3>
+          <p class="marque">{{ produit.marque }}</p>
+          {% if produit.categorie %}
+            <span class="badge badge-primary" style="margin-bottom:.5rem">{{ produit.categorie }}</span>
+          {% endif %}
+          <p class="prix">{{ produit.prix }} €</p>
+        </div>
+      </a>
+      <div class="actions" style="padding:.75rem 1rem;border-top:1px solid var(--border)">
+        <a href="{% url 'boutique:produit_update' produit.pk %}" class="btn btn-warning btn-sm">✏️</a>
+        <a href="{% url 'boutique:produit_delete' produit.pk %}" class="btn btn-danger btn-sm">🗑</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card"><div class="card-body" style="text-align:center;padding:3rem;color:var(--text-muted)">
+    <p style="font-size:2.5rem">📦</p>
+    <p>Aucun produit{% if cat_filtre %} dans cette catégorie{% endif %}.</p>
+    <a href="{% url 'boutique:produit_create' %}" class="btn btn-primary" style="margin-top:1rem">Ajouter un produit</a>
+  </div></div>
+  {% endif %}
+</div>
+{% endblock %}

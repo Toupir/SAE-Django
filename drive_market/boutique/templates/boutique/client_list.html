@@ -1,0 +1,41 @@
+{% extends "boutique/base.html" %}
+{% block title %}Clients — Drive Market{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <h1 class="page-title">👥 Clients</h1>
+    <a href="{% url 'boutique:client_create' %}" class="btn btn-primary">+ Nouveau client</a>
+  </div>
+  <div class="card">
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr><th>#</th><th>Nom</th><th>Prénom</th><th>Email</th><th>Téléphone</th><th>Inscription</th><th>Commandes</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for client in clients %}
+          <tr>
+            <td>{{ client.pk }}</td>
+            <td><strong>{{ client.nom }}</strong></td>
+            <td>{{ client.prenom }}</td>
+            <td>{{ client.email|default:"—" }}</td>
+            <td>{{ client.telephone|default:"—" }}</td>
+            <td>{{ client.date_inscription }}</td>
+            <td><span class="badge badge-primary">{{ client.commandes.count }}</span></td>
+            <td>
+              <div class="actions">
+                <a href="{% url 'boutique:client_detail' client.pk %}" class="btn btn-info btn-sm">👁</a>
+                <a href="{% url 'boutique:client_update' client.pk %}" class="btn btn-warning btn-sm">✏️</a>
+                <a href="{% url 'boutique:client_delete' client.pk %}" class="btn btn-danger btn-sm">🗑</a>
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td class="empty-row" colspan="8">Aucun client enregistré. <a href="{% url 'boutique:client_create' %}">Ajouter le premier</a></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

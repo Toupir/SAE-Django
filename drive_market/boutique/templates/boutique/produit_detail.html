@@ -1,0 +1,51 @@
+{% extends "boutique/base.html" %}
+{% block title %}{{ produit.nom }} — Drive Market{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="breadcrumb">
+    <a href="{% url 'boutique:produit_list' %}">Produits</a> › {{ produit.nom }}
+  </div>
+  <div class="page-header">
+    <h1 class="page-title">📦 {{ produit.nom }}</h1>
+    <div class="actions">
+      <a href="{% url 'boutique:produit_update' produit.pk %}" class="btn btn-warning">✏️ Modifier</a>
+      <a href="{% url 'boutique:produit_delete' produit.pk %}" class="btn btn-danger">🗑 Supprimer</a>
+    </div>
+  </div>
+  <div class="detail-grid">
+    <div>
+      {% if produit.photo %}
+        <img src="{{ produit.photo.url }}" alt="{{ produit.nom }}" class="photo-large">
+      {% else %}
+        <div style="width:100%;max-width:400px;height:250px;background:linear-gradient(135deg,#e0e7ff,#dbeafe);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:5rem">📦</div>
+      {% endif %}
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-body">
+          <div class="detail-field">
+            <label>Marque</label>
+            <p>{{ produit.marque|default:"—" }}</p>
+          </div>
+          <div class="detail-field">
+            <label>Prix</label>
+            <p style="font-size:1.5rem;color:var(--primary);font-weight:800">{{ produit.prix }} €</p>
+          </div>
+          <div class="detail-field">
+            <label>Catégorie</label>
+            <p>{% if produit.categorie %}<a href="{% url 'boutique:categorie_detail' produit.categorie.pk %}" style="color:var(--primary)">{{ produit.categorie }}</a>{% else %}—{% endif %}</p>
+          </div>
+          <div class="detail-field">
+            <label>Date de péremption</label>
+            <p>{{ produit.date_peremption|default:"—" }}</p>
+          </div>
+          <div class="detail-field">
+            <label>Référence produit</label>
+            <p>#{{ produit.pk }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

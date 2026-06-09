@@ -1,0 +1,44 @@
+{% extends "boutique/base.html" %}
+{% block title %}Catégories — Drive Market{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <h1 class="page-title">📂 Catégories</h1>
+    <a href="{% url 'boutique:categorie_create' %}" class="btn btn-primary">+ Nouvelle catégorie</a>
+  </div>
+  <div class="card">
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nom</th>
+            <th>Descriptif</th>
+            <th>Nb produits</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cat in categories %}
+          <tr>
+            <td>{{ cat.pk }}</td>
+            <td><a href="{% url 'boutique:categorie_detail' cat.pk %}" style="color:var(--primary);font-weight:600">{{ cat.nom }}</a></td>
+            <td>{{ cat.descriptif|truncatechars:60 }}</td>
+            <td><span class="badge badge-primary">{{ cat.produits.count }}</span></td>
+            <td>
+              <div class="actions">
+                <a href="{% url 'boutique:categorie_detail' cat.pk %}" class="btn btn-info btn-sm">👁</a>
+                <a href="{% url 'boutique:categorie_update' cat.pk %}" class="btn btn-warning btn-sm">✏️</a>
+                <a href="{% url 'boutique:categorie_delete' cat.pk %}" class="btn btn-danger btn-sm">🗑</a>
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td class="empty-row" colspan="5">Aucune catégorie. <a href="{% url 'boutique:categorie_create' %}">Créer la première</a></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

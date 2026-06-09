@@ -1,0 +1,42 @@
+{% extends "boutique/base.html" %}
+{% block title %}{{ categorie.nom }} — Drive Market{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="breadcrumb">
+    <a href="{% url 'boutique:categorie_list' %}">Catégories</a> › {{ categorie.nom }}
+  </div>
+  <div class="page-header">
+    <h1 class="page-title">📂 {{ categorie.nom }}</h1>
+    <div class="actions">
+      <a href="{% url 'boutique:categorie_update' categorie.pk %}" class="btn btn-warning">✏️ Modifier</a>
+      <a href="{% url 'boutique:categorie_delete' categorie.pk %}" class="btn btn-danger">🗑 Supprimer</a>
+    </div>
+  </div>
+  {% if categorie.descriptif %}
+  <div class="card" style="margin-bottom:1.5rem">
+    <div class="card-body">{{ categorie.descriptif }}</div>
+  </div>
+  {% endif %}
+  <h2 class="section-title">Produits de cette catégorie ({{ produits.count }})</h2>
+  {% if produits %}
+  <div class="produits-grid">
+    {% for produit in produits %}
+    <a href="{% url 'boutique:produit_detail' produit.pk %}" class="produit-card">
+      {% if produit.photo %}
+        <img src="{{ produit.photo.url }}" alt="{{ produit.nom }}">
+      {% else %}
+        <div class="produit-card-no-img">📦</div>
+      {% endif %}
+      <div class="produit-card-body">
+        <h3>{{ produit.nom }}</h3>
+        <p class="marque">{{ produit.marque }}</p>
+        <p class="prix">{{ produit.prix }} €</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p style="color:var(--text-muted)">Aucun produit dans cette catégorie.</p>
+  {% endif %}
+</div>
+{% endblock %}

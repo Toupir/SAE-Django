@@ -1,0 +1,86 @@
+{% extends "boutique/base.html" %}
+{% block title %}Accueil — Drive Market{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+  <h1>🛒 Drive Market</h1>
+  <p>Gérez vos produits, clients et commandes depuis une interface simple et rapide</p>
+</div>
+
+<div class="container">
+
+  <div class="stats-grid">
+    <a href="{% url 'boutique:categorie_list' %}" class="stat-card">
+      <div class="stat-icon">📂</div>
+      <div class="stat-number">{{ stats.nb_categories }}</div>
+      <div class="stat-label">Catégories</div>
+    </a>
+    <a href="{% url 'boutique:produit_list' %}" class="stat-card">
+      <div class="stat-icon">📦</div>
+      <div class="stat-number">{{ stats.nb_produits }}</div>
+      <div class="stat-label">Produits</div>
+    </a>
+    <a href="{% url 'boutique:client_list' %}" class="stat-card">
+      <div class="stat-icon">👥</div>
+      <div class="stat-number">{{ stats.nb_clients }}</div>
+      <div class="stat-label">Clients</div>
+    </a>
+    <a href="{% url 'boutique:commande_list' %}" class="stat-card">
+      <div class="stat-icon">🧾</div>
+      <div class="stat-number">{{ stats.nb_commandes }}</div>
+      <div class="stat-label">Commandes</div>
+    </a>
+  </div>
+
+  <div class="page-header">
+    <h2 class="page-title">Produits récents</h2>
+    <div class="actions">
+      <a href="{% url 'boutique:produit_create' %}" class="btn btn-primary">+ Nouveau produit</a>
+      <a href="{% url 'boutique:produit_list' %}" class="btn btn-outline">Voir tous</a>
+    </div>
+  </div>
+
+  {% if produits_recents %}
+  <div class="produits-grid">
+    {% for produit in produits_recents %}
+    <a href="{% url 'boutique:produit_detail' produit.pk %}" class="produit-card">
+      {% if produit.photo %}
+        <img src="{{ produit.photo.url }}" alt="{{ produit.nom }}">
+      {% else %}
+        <div class="produit-card-no-img">📦</div>
+      {% endif %}
+      <div class="produit-card-body">
+        <h3>{{ produit.nom }}</h3>
+        <p class="marque">{{ produit.marque }}</p>
+        {% if produit.categorie %}
+          <span class="badge badge-primary">{{ produit.categorie }}</span>
+        {% endif %}
+        <p class="prix">{{ produit.prix }} €</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card">
+    <div class="card-body" style="text-align:center;padding:3rem;color:var(--text-muted)">
+      <p style="font-size:3rem;margin-bottom:1rem">📦</p>
+      <p>Aucun produit pour l'instant.</p>
+      <a href="{% url 'boutique:produit_create' %}" class="btn btn-primary" style="margin-top:1rem">Ajouter le premier produit</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <div style="margin-top:2.5rem">
+    <h2 class="page-title" style="margin-bottom:1rem">Accès rapides</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem">
+      <a href="{% url 'boutique:categorie_create' %}" class="btn btn-outline" style="justify-content:center;padding:1rem">📂 Nouvelle catégorie</a>
+      <a href="{% url 'boutique:produit_create' %}" class="btn btn-outline" style="justify-content:center;padding:1rem">📦 Nouveau produit</a>
+      <a href="{% url 'boutique:produit_import' %}" class="btn btn-outline" style="justify-content:center;padding:1rem">📥 Importer CSV</a>
+      <a href="{% url 'boutique:client_create' %}" class="btn btn-outline" style="justify-content:center;padding:1rem">👤 Nouveau client</a>
+      <a href="{% url 'boutique:commande_create' %}" class="btn btn-primary" style="justify-content:center;padding:1rem">🧾 Nouvelle commande</a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

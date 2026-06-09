@@ -1,0 +1,21 @@
+{% extends "boutique/base.html" %}
+{% block title %}Ligne #{{ ligne.pk }} — Drive Market{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="breadcrumb">
+    <a href="{% url 'boutique:commande_list' %}">Commandes</a> ›
+    <a href="{% url 'boutique:commande_detail' ligne.commande.pk %}">Commande #{{ ligne.commande.pk }}</a> ›
+    Ligne #{{ ligne.pk }}
+  </div>
+  <div class="card" style="max-width:500px">
+    <div class="card-header"><h1>📋 Ligne de commande #{{ ligne.pk }}</h1></div>
+    <div class="card-body">
+      <div class="detail-field"><label>Commande</label><p><a href="{% url 'boutique:commande_detail' ligne.commande.pk %}" style="color:var(--primary)">{{ ligne.commande }}</a></p></div>
+      <div class="detail-field"><label>Produit</label><p><a href="{% url 'boutique:produit_detail' ligne.produit.pk %}" style="color:var(--primary)">{{ ligne.produit }}</a></p></div>
+      <div class="detail-field"><label>Quantité</label><p>{{ ligne.quantite }}</p></div>
+      <div class="detail-field"><label>Prix unitaire</label><p>{{ ligne.produit.prix }} €</p></div>
+      <div class="detail-field"><label>Sous-total</label><p style="font-size:1.3rem;font-weight:800;color:var(--primary)">{{ ligne.sous_total }} €</p></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

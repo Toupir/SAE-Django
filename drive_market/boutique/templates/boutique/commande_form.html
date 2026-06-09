@@ -1,0 +1,71 @@
+{% extends "boutique/base.html" %}
+{% block title %}{{ title }} — Drive Market{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="breadcrumb"><a href="{% url 'boutique:commande_list' %}">Commandes</a> › {{ title }}</div>
+  <div class="card" style="max-width:800px;margin:0 auto">
+    <div class="card-header"><h1>🧾 {{ title }}</h1></div>
+    <div class="card-body">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <h2 class="section-title">Informations de la commande</h2>
+        {% for field in form %}
+        <div class="form-group">
+          <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for err in field.errors %}<p class="error-msg">{{ err }}</p>{% endfor %}
+        </div>
+        {% endfor %}
+        <h2 class="section-title" style="margin-top:1.5rem">Produits commandés</h2>
+        {{ formset.management_form }}
+        <div class="formset-container" id="lignes-container">
+          {% for ligne_form in formset %}
+          <div class="ligne-row">
+            <div>
+              {{ ligne_form.id }}
+              <label class="form-label">Produit</label>
+              {{ ligne_form.produit }}
+              {% for err in ligne_form.produit.errors %}<p class="error-msg">{{ err }}</p>{% endfor %}
+            </div>
+            <div>
+              <label class="form-label">Qté</label>
+              {{ ligne_form.quantite }}
+              {% for err in ligne_form.quantite.errors %}<p class="error-msg">{{ err }}</p>{% endfor %}
+            </div>
+            <div class="del-col">
+              {% if formset.can_delete %}
+                <label class="form-label">Suppr.</label>
+                {{ ligne_form.DELETE }}
+              {% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <button type="button" id="add-ligne" class="btn btn-secondary" style="margin-bottom:1.5rem">+ Ajouter un produit</button>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">💾 Enregistrer la commande</button>
+          <a href="{% url 'boutique:commande_list' %}" class="btn btn-secondary">Annuler</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('add-ligne').addEventListener('click', function () {
+  const container = document.getElementById('lignes-container');
+  const totalForms = document.getElementById('id_lignes-TOTAL_FORMS');
+  const idx = parseInt(totalForms.value);
+  const first = container.querySelector('.ligne-row');
+  const clone = first.cloneNode(true);
+  clone.innerHTML = clone.innerHTML
+    .replace(/lignes-\d+-/g, 'lignes-' + idx + '-')
+    .replace(/id_lignes-\d+-/g, 'id_lignes-' + idx + '-');
+  clone.querySelectorAll('input[type=number]').forEach(el => el.value = 1);
+  clone.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+  clone.querySelectorAll('input[type=checkbox]').forEach(el => el.checked = false);
+  clone.querySelectorAll('input[type=hidden]').forEach(el => el.value = '');
+  container.appendChild(clone);
+  totalForms.value = idx + 1;
+});
+</script>
+{% endblock %}

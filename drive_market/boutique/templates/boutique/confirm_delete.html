@@ -1,0 +1,29 @@
+{% extends "boutique/base.html" %}
+{% block title %}Confirmation suppression — Drive Market{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="confirm-box">
+    <div class="icon">🗑️</div>
+    <h2>Confirmer la suppression</h2>
+    <p>Voulez-vous vraiment supprimer <strong>{{ type }} « {{ objet }} »</strong> ?<br>
+    Cette action est <strong>irréversible</strong>.</p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="actions" style="justify-content:center">
+        <button type="submit" class="btn btn-danger">✔ Oui, supprimer</button>
+        {% if cancel_url == 'boutique:categorie_list' %}
+          <a href="{% url 'boutique:categorie_list' %}" class="btn btn-secondary">Annuler</a>
+        {% elif cancel_url == 'boutique:produit_list' %}
+          <a href="{% url 'boutique:produit_list' %}" class="btn btn-secondary">Annuler</a>
+        {% elif cancel_url == 'boutique:client_list' %}
+          <a href="{% url 'boutique:client_list' %}" class="btn btn-secondary">Annuler</a>
+        {% elif cancel_url == 'boutique:commande_list' %}
+          <a href="{% url 'boutique:commande_list' %}" class="btn btn-secondary">Annuler</a>
+        {% else %}
+          <a href="/" class="btn btn-secondary">Annuler</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

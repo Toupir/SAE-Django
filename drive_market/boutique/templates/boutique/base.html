@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Drive Market{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'boutique/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="{% url 'accueil' %}" class="navbar-brand">
+      <span>🛒</span> Drive Market
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="{% url 'boutique:categorie_list' %}">📂 Catégories</a></li>
+      <li><a href="{% url 'boutique:produit_list' %}">📦 Produits</a></li>
+      <li><a href="{% url 'boutique:client_list' %}">👥 Clients</a></li>
+      <li><a href="{% url 'boutique:commande_list' %}">🧾 Commandes</a></li>
+    </ul>
+  </div>
+</nav>
+
+{% if messages %}
+<div class="messages-bar">
+  {% for message in messages %}
+    {% if message.tags == 'success' %}
+      <div class="alert alert-success">✅ {{ message }}</div>
+    {% elif message.tags == 'warning' %}
+      <div class="alert alert-warning">⚠️ {{ message }}</div>
+    {% else %}
+      <div class="alert alert-error">❌ {{ message }}</div>
+    {% endif %}
+  {% endfor %}
+</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer>
+  &copy; 2026 Drive Market — Projet SAE Django &nbsp;|&nbsp; 5 CRUD opérationnels
+</footer>
+
+</body>
+</html>

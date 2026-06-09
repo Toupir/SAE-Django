@@ -1,0 +1,36 @@
+{% extends "boutique/base.html" %}
+{% block title %}Import CSV — Drive Market{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="card" style="max-width:600px;margin:0 auto">
+    <div class="card-header"><h1>📥 Importer des produits (CSV)</h1></div>
+    <div class="card-body">
+      <div class="alert alert-warning" style="margin-bottom:1.5rem">
+        ⚠️ Format attendu : <code>nom, marque, prix, date_peremption, categorie_nom</code>
+      </div>
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+          <label class="form-label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<p class="form-text">{{ field.help_text }}</p>{% endif %}
+        </div>
+        {% endfor %}
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">📥 Importer</button>
+          <a href="{% url 'boutique:produit_list' %}" class="btn btn-secondary">Annuler</a>
+        </div>
+      </form>
+      {% if erreurs %}
+      <div style="margin-top:1.5rem">
+        <h3 style="color:var(--danger);margin-bottom:.75rem">Erreurs détectées :</h3>
+        {% for err in erreurs %}
+          <div class="alert alert-error">{{ err }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
