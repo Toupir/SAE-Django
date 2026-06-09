@@ -1,0 +1,213 @@
+# README – SAE Django Drive Market
+
+## Présentation du projet
+
+Ce projet a été réalisé dans le cadre d’une SAE autour du développement d’une application web avec Django et MariaDB.
+
+L’application reproduit le fonctionnement simplifié d’un service de Drive permettant aux clients de consulter des produits et de passer des commandes.
+
+Le projet repose sur une architecture client/serveur avec deux machines virtuelles Debian 13 :
+
+* Une VM dédiée à la base de données MariaDB
+* Une VM dédiée à l’application Django
+
+---
+
+# Technologies utilisées
+
+* Python 3
+* Django
+* MariaDB / MySQL
+* HTML / CSS
+* VirtualBox
+* Debian 13 Linux
+
+---
+
+# Architecture réseau
+
+## VM_DB
+
+Serveur de base de données MariaDB.
+
+Rôle :
+
+* stockage des données SQL
+* gestion des tables et relations
+* accès distant pour Django
+
+Adresse IP réseau interne :
+192.168.10.10
+
+---
+
+## VM_APP
+
+Serveur applicatif Django.
+
+Rôle :
+
+* hébergement du site web
+* exécution de Django
+* interface administrateur
+* communication avec MariaDB
+
+Adresse IP réseau interne :
+192.168.10.20
+
+Adresse Host-Only :
+192.168.56.102
+
+Accès au site :
+http://192.168.56.102:8000
+
+Accès administration :
+http://192.168.56.102:8000/admin/
+
+---
+
+# Fonctionnalités
+
+## Gestion des catégories
+
+* ajout
+* modification
+* suppression
+* consultation
+
+---
+
+## Gestion des produits
+
+Chaque produit contient :
+
+* nom
+* date de péremption
+* photo
+* marque
+* prix
+* catégorie
+
+Fonctionnalités :
+
+* CRUD complet
+* import CSV
+
+---
+
+## Gestion des clients
+
+Chaque client contient :
+
+* numéro client
+* nom
+* prénom
+* adresse
+* date d’inscription
+
+Fonctionnalités :
+
+* CRUD complet
+
+---
+
+## Gestion des commandes
+
+* création de commandes
+* ajout de plusieurs produits
+* gestion des quantités
+* consultation des détails
+* modification
+* suppression
+
+---
+
+# Base de données
+
+La base MariaDB contient :
+
+* catégories
+* produits
+* clients
+* commandes
+* lignes de commandes
+
+Nom de la base :
+gestiondrive
+
+Utilisateur SQL :
+django
+
+---
+
+# Lancement du projet
+
+## 1. Démarrer les VM
+
+Démarrer :
+
+* VM_DB
+* VM_APP
+
+---
+
+## 2. Lancer Django
+
+Dans la VM_APP :
+
+```bash
+cd ~/Downloads/SAE-Django-drive-market-fusion/drive_market
+source venv/bin/activate
+python manage.py runserver 0.0.0.0:8000
+```
+
+---
+
+# Compte administrateur Django
+
+Utilisateur :
+toto
+
+Le mot de passe correspond à celui défini lors de la création du superuser.
+
+---
+
+# Structure réseau VirtualBox
+
+## Adaptateur 1
+
+NAT
+→ accès Internet
+
+## Adaptateur 2
+
+Internal Network (intnet)
+→ communication VM_APP ↔ VM_DB
+
+## Adaptateur 3
+
+Host-Only Adapter
+→ accès au site depuis Windows
+
+---
+
+# Auteurs
+
+* Koch Vincent
+* Prevot Justin
+* Dfil Ayoub
+
+---
+
+# Travail réalisé par Dfil Ayoub
+
+* configuration VirtualBox
+* création des VM Debian 13
+* configuration réseau
+* mise en place des IP fixes
+* installation MariaDB
+* configuration MariaDB distante
+* liaison Django ↔ MariaDB
+* configuration Python / venv
+* déploiement Linux
+* accessibilité réseau depuis Windows
