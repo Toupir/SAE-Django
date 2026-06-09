@@ -1,0 +1,57 @@
+{% extends 'drive/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>🧴 Produits</h2>
+    <div>
+        <a href="{% url 'produit_import_csv' %}" class="btn btn-outline-success me-2">
+            <i class="bi bi-upload"></i> Importer CSV
+        </a>
+        <a href="{% url 'produit_create' %}" class="btn btn-success">
+            <i class="bi bi-plus-lg"></i> Ajouter
+        </a>
+    </div>
+</div>
+
+<table class="table table-striped table-hover align-middle">
+    <thead class="table-success">
+        <tr>
+            <th>Photo</th>
+            <th>Nom</th>
+            <th>Marque</th>
+            <th>Prix</th>
+            <th>Péremption</th>
+            <th>Catégorie</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in produits %}
+        <tr>
+            <td>
+                {% if p.photo %}
+                    <img src="{{ p.photo.url }}" width="50" height="50"
+                         style="object-fit:cover; border-radius:6px;">
+                {% else %}
+                    <span class="text-muted">—</span>
+                {% endif %}
+            </td>
+            <td>{{ p.nom }}</td>
+            <td>{{ p.marque }}</td>
+            <td>{{ p.prix }} €</td>
+            <td>{{ p.date_peremption }}</td>
+            <td>{{ p.id_categorie }}</td>
+            <td>
+                <a href="{% url 'produit_update' p.pk %}" class="btn btn-sm btn-warning">
+                    <i class="bi bi-pencil"></i>
+                </a>
+                <a href="{% url 'produit_delete' p.pk %}" class="btn btn-sm btn-danger">
+                    <i class="bi bi-trash"></i>
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center">Aucun produit.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

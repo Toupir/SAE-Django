@@ -1,0 +1,37 @@
+{% extends 'drive/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <h2>📥 Importer des produits via CSV</h2>
+
+    <!-- Aide sur le format -->
+    <div class="alert alert-info">
+        <h5>📋 Format du fichier CSV attendu</h5>
+        <p>Le fichier doit être encodé en <strong>UTF-8</strong> et contenir les colonnes suivantes :</p>
+        <code>nom,date_peremption,marque,prix,id_categorie</code>
+        <hr>
+        <p><strong>Exemple :</strong></p>
+        <pre>nom,date_peremption,marque,prix,id_categorie
+Lait demi-écrémé,2025-12-31,Lactel,0.99,2
+Jus d'orange,2025-10-15,Tropicana,2.49,1</pre>
+        <ul>
+            <li><code>date_peremption</code> : format <strong>YYYY-MM-DD</strong></li>
+            <li><code>prix</code> : utiliser un <strong>point</strong> comme séparateur décimal</li>
+            <li><code>id_categorie</code> : doit correspondre à une catégorie existante</li>
+        </ul>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label fw-bold">{{ form.fichier_csv.label }}</label>
+            {{ form.fichier_csv }}
+        </div>
+        <button type="submit" class="btn btn-success">
+            <i class="bi bi-upload"></i> Importer
+        </button>
+        <a href="{% url 'produit_list' %}" class="btn btn-secondary">Annuler</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

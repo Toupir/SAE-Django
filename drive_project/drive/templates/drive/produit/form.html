@@ -1,0 +1,30 @@
+{% extends 'drive/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <h2>{{ titre }}</h2>
+
+        {% if produit.photo %}
+        <div class="mb-3">
+            <p>Photo actuelle :</p>
+            <img src="{{ produit.photo.url }}" width="120" class="rounded">
+        </div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label fw-bold">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-danger">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-success">{{ bouton }}</button>
+            <a href="{% url 'produit_list' %}" class="btn btn-secondary">Annuler</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
