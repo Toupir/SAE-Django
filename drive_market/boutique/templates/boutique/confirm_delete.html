@@ -1,15 +1,17 @@
-{% extends 'boutique/base.html' %}
-{% block title %}Supprimer la catégorie{% endblock %}
+{% extends "boutique/base.html" %}
+{% block title %}Confirmer la suppression — Drive Market{% endblock %}
+
 {% block content %}
 
-<h1>Supprimer la catégorie</h1>
-<p>Voulez-vous vraiment supprimer <strong>{{ categorie.nom }}</strong> ?</p>
+<h1>Confirmer la suppression</h1>
+
+<p>Voulez-vous vraiment supprimer : <strong>{{ objet }}</strong> ?</p>
 <p>Cette action est irréversible.</p>
 
 <form method="post">
   {% csrf_token %}
   <input type="submit" value="Oui, supprimer">
-  <a href="{% url 'categorie_list' %}">Annuler</a>
+  <a href="{% url cancel_url %}">Annuler</a>
 </form>
 
 {% endblock %}

@@ -1,13 +1,12 @@
 from pathlib import Path
-import os
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-o!iwloe8oynm=lc^5^td@)pp6(lr$rkzcv$xois@_&%ie%ikvk'
+SECRET_KEY = 'django-insecure-changeme-in-production'
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -16,7 +15,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'boutique',
+    'boutique',          # notre application
 ]
 
 MIDDLEWARE = [
@@ -34,8 +33,8 @@ ROOT_URLCONF = 'drive_market.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
-        'APP_DIRS': True,
+        'DIRS': [BASE_DIR / 'templates'],   # templates globaux optionnels
+        'APP_DIRS': True,                   # cherche dans boutique/templates/
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.debug',
@@ -49,8 +48,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'drive_market.wsgi.application'
 
-# Base de données SQLite (développement)
-# Pour la production sur VM2, remplacer par PostgreSQL ou MySQL
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -71,9 +68,8 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = '/static/'
-STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_URL  = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

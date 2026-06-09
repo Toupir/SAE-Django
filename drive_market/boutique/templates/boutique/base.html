@@ -2,22 +2,22 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>{% block title %}Gestion Drive{% endblock %}</title>
+  <title>{% block title %}Drive Market{% endblock %}</title>
 </head>
 <body>
 
-<h2>Gestion Drive</h2>
+<h2>Drive Market</h2>
 <hr>
 <nav>
-  <a href="{% url 'categorie_list' %}">Catégories</a> |
-  <a href="{% url 'categorie_create' %}">+ Catégorie</a> ||
-  <a href="{% url 'produit_list' %}">Produits</a> |
-  <a href="{% url 'produit_create' %}">+ Produit</a> |
-  <a href="{% url 'produit_import_csv' %}">Importer CSV</a> ||
-  <a href="{% url 'client_list' %}">Clients</a> |
-  <a href="{% url 'client_create' %}">+ Client</a> ||
-  <a href="{% url 'commande_list' %}">Commandes</a> |
-  <a href="{% url 'commande_create' %}">+ Commande</a>
+  <a href="{% url 'boutique:categorie_list' %}">Catégories</a> |
+  <a href="{% url 'boutique:categorie_create' %}">Nouvelle catégorie</a> ||
+  <a href="{% url 'boutique:produit_list' %}">Produits</a> |
+  <a href="{% url 'boutique:produit_create' %}">Nouveau produit</a> |
+  <a href="{% url 'boutique:produit_import' %}">Importer CSV</a> ||
+  <a href="{% url 'boutique:client_list' %}">Clients</a> |
+  <a href="{% url 'boutique:client_create' %}">Nouveau client</a> ||
+  <a href="{% url 'boutique:commande_list' %}">Commandes</a> |
+  <a href="{% url 'boutique:commande_create' %}">Nouvelle commande</a>
 </nav>
 <hr>
 

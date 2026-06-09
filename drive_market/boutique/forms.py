@@ -1,72 +1,94 @@
-import csv
-import io
 from django import forms
 from django.forms import inlineformset_factory
 from .models import Categorie, Produit, Client, Commande, LigneCommande
 
 
-# ──────────────────────────────────────────
-#  Catégorie
-# ──────────────────────────────────────────
+# ─────────────────────────────────────────────
+# Formulaire Catégorie
+# ─────────────────────────────────────────────
 class CategorieForm(forms.ModelForm):
     class Meta:
         model = Categorie
         fields = ['nom', 'descriptif']
 
 
-# ──────────────────────────────────────────
-#  Produit
-# ──────────────────────────────────────────
+# ─────────────────────────────────────────────
+# Formulaire Produit
+# ─────────────────────────────────────────────
 class ProduitForm(forms.ModelForm):
     class Meta:
         model = Produit
-        fields = ['nom', 'date_peremption', 'photo', 'marque', 'prix', 'id_categorie']
-        widgets = {
-            'date_peremption': forms.DateInput(attrs={'type': 'date'}),
-        }
+        fields = ['nom', 'marque', 'prix', 'date_peremption', 'photo', 'categorie']
 
 
-# ──────────────────────────────────────────
-#  Import CSV produits
-# ──────────────────────────────────────────
-class ImportCSVForm(forms.Form):
+# ─────────────────────────────────────────────
+# Formulaire import CSV produits
+# ─────────────────────────────────────────────
+class ProduitImportForm(forms.Form):
     fichier_csv = forms.FileField(
         label='Fichier CSV',
-        widget=forms.FileInput(attrs={'accept': '.csv'})
+        help_text='Colonnes attendues : nom, marque, prix, date_peremption (AAAA-MM-JJ), categorie_nom'
     )
 
 
-# ──────────────────────────────────────────
-#  Client
-# ──────────────────────────────────────────
+# ─────────────────────────────────────────────
+# Formulaire Client
+# ─────────────────────────────────────────────
 class ClientForm(forms.ModelForm):
     class Meta:
         model = Client
         fields = ['nom', 'prenom', 'adresse']
+        widgets = {
+            'nom':     forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nom'}),
+            'prenom':  forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Prénom'}),
+            'adresse': forms.Textarea(attrs={'class': 'form-control', 'rows': 3, 'placeholder': 'Adresse complète'}),
+        }
+        labels = {
+            'nom':     'Nom',
+            'prenom':  'Prénom',
+            'adresse': 'Adresse',
+        }
 
 
-# ──────────────────────────────────────────
-#  Commande (en-tête)
-# ──────────────────────────────────────────
+# ─────────────────────────────────────────────
+# Formulaire Commande (en-tête)
+# ─────────────────────────────────────────────
 class CommandeForm(forms.ModelForm):
     class Meta:
         model = Commande
         fields = ['client']
+        widgets = {
+            'client': forms.Select(attrs={'class': 'form-select'}),
+        }
+        labels = {
+            'client': 'Client',
+        }
 
 
-# ──────────────────────────────────────────
-#  LigneCommande (une ligne du formset)
-# ──────────────────────────────────────────
+# ─────────────────────────────────────────────
+# Formulaire LigneCommande (une ligne)
+# ─────────────────────────────────────────────
 class LigneCommandeForm(forms.ModelForm):
     class Meta:
         model = LigneCommande
         fields = ['produit', 'quantite']
         widgets = {
-            'quantite': forms.NumberInput(attrs={'min': 1}),
+            'produit':  forms.Select(attrs={'class': 'form-select'}),
+            'quantite': forms.NumberInput(attrs={'class': 'form-control', 'min': 1}),
+        }
+        labels = {
+            'produit':  'Produit',
+            'quantite': 'Quantité',
         }
 
 
-# Formset inline : plusieurs lignes rattachées à une commande
+# ─────────────────────────────────────────────
+# InlineFormSet : plusieurs LigneCommande
+# rattachées à une seule Commande
+#
+# extra=1  → 1 ligne vide affichée par défaut
+# can_delete=True → bouton "supprimer" par ligne
+# ─────────────────────────────────────────────
 LigneCommandeFormSet = inlineformset_factory(
     parent_model=Commande,
     model=LigneCommande,

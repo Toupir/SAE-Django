@@ -3,31 +3,36 @@ import io
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from django.db import transaction
+
 from .models import Categorie, Produit, Client, Commande, LigneCommande
-from .forms import (
-    CategorieForm, ProduitForm, ImportCSVForm,
-    ClientForm, CommandeForm, LigneCommandeFormSet,
-)
+from .forms import CategorieForm, ProduitForm, ProduitImportForm, ClientForm, CommandeForm, LigneCommandeFormSet
 
 
-# ════════════════════════════════════════
-#            CRUD CATÉGORIES
-# ════════════════════════════════════════
+# ════════════════════════════════════════════════════
+#  CATEGORIE — CRUD
+# ════════════════════════════════════════════════════
 
 def categorie_list(request):
-    categories = Categorie.objects.all().order_by('nom')
-    return render(request, 'boutique/categorie/list.html', {'categories': categories})
+    categories = Categorie.objects.all()
+    return render(request, 'boutique/categorie_list.html', {'categories': categories})
+
+
+def categorie_detail(request, pk):
+    categorie = get_object_or_404(Categorie, pk=pk)
+    produits = categorie.produits.all()
+    return render(request, 'boutique/categorie_detail.html', {
+        'categorie': categorie,
+        'produits': produits,
+    })
 
 
 def categorie_create(request):
     form = CategorieForm(request.POST or None)
     if form.is_valid():
-        form.save()
-        messages.success(request, 'Catégorie créée avec succès !')
-        return redirect('categorie_list')
-    return render(request, 'boutique/categorie/form.html', {
-        'form': form, 'titre': 'Ajouter une catégorie', 'bouton': 'Créer'
-    })
+        cat = form.save()
+        messages.success(request, f"Catégorie « {cat} » créée.")
+        return redirect('boutique:categorie_list')
+    return render(request, 'boutique/categorie_form.html', {'form': form, 'title': 'Nouvelle catégorie'})
 
 
 def categorie_update(request, pk):
@@ -35,40 +40,44 @@ def categorie_update(request, pk):
     form = CategorieForm(request.POST or None, instance=categorie)
     if form.is_valid():
         form.save()
-        messages.success(request, 'Catégorie modifiée avec succès !')
-        return redirect('categorie_list')
-    return render(request, 'boutique/categorie/form.html', {
-        'form': form, 'titre': 'Modifier la catégorie', 'bouton': 'Enregistrer'
-    })
+        messages.success(request, f"Catégorie « {categorie} » mise à jour.")
+        return redirect('boutique:categorie_list')
+    return render(request, 'boutique/categorie_form.html', {'form': form, 'title': 'Modifier la catégorie'})
 
 
 def categorie_delete(request, pk):
     categorie = get_object_or_404(Categorie, pk=pk)
     if request.method == 'POST':
         categorie.delete()
-        messages.success(request, 'Catégorie supprimée.')
-        return redirect('categorie_list')
-    return render(request, 'boutique/categorie/confirm_delete.html', {'categorie': categorie})
+        messages.warning(request, "Catégorie supprimée.")
+        return redirect('boutique:categorie_list')
+    return render(request, 'boutique/confirm_delete.html', {
+        'objet': categorie,
+        'cancel_url': 'boutique:categorie_list',
+    })
 
 
-# ════════════════════════════════════════
-#             CRUD PRODUITS
-# ════════════════════════════════════════
+# ════════════════════════════════════════════════════
+#  PRODUIT — CRUD + import CSV
+# ════════════════════════════════════════════════════
 
 def produit_list(request):
-    produits = Produit.objects.select_related('id_categorie').all().order_by('nom')
-    return render(request, 'boutique/produit/list.html', {'produits': produits})
+    produits = Produit.objects.select_related('categorie').all()
+    return render(request, 'boutique/produit_list.html', {'produits': produits})
+
+
+def produit_detail(request, pk):
+    produit = get_object_or_404(Produit.objects.select_related('categorie'), pk=pk)
+    return render(request, 'boutique/produit_detail.html', {'produit': produit})
 
 
 def produit_create(request):
     form = ProduitForm(request.POST or None, request.FILES or None)
     if form.is_valid():
-        form.save()
-        messages.success(request, 'Produit créé avec succès !')
-        return redirect('produit_list')
-    return render(request, 'boutique/produit/form.html', {
-        'form': form, 'titre': 'Ajouter un produit', 'bouton': 'Créer'
-    })
+        produit = form.save()
+        messages.success(request, f"Produit « {produit.nom} » créé.")
+        return redirect('boutique:produit_list')
+    return render(request, 'boutique/produit_form.html', {'form': form, 'title': 'Nouveau produit'})
 
 
 def produit_update(request, pk):
@@ -76,87 +85,91 @@ def produit_update(request, pk):
     form = ProduitForm(request.POST or None, request.FILES or None, instance=produit)
     if form.is_valid():
         form.save()
-        messages.success(request, 'Produit modifié avec succès !')
-        return redirect('produit_list')
-    return render(request, 'boutique/produit/form.html', {
-        'form': form, 'titre': 'Modifier le produit',
-        'bouton': 'Enregistrer', 'produit': produit
-    })
+        messages.success(request, f"Produit « {produit.nom} » mis à jour.")
+        return redirect('boutique:produit_list')
+    return render(request, 'boutique/produit_form.html', {'form': form, 'title': 'Modifier le produit'})
 
 
 def produit_delete(request, pk):
     produit = get_object_or_404(Produit, pk=pk)
     if request.method == 'POST':
         produit.delete()
-        messages.success(request, 'Produit supprimé.')
-        return redirect('produit_list')
-    return render(request, 'boutique/produit/confirm_delete.html', {'produit': produit})
+        messages.warning(request, "Produit supprimé.")
+        return redirect('boutique:produit_list')
+    return render(request, 'boutique/confirm_delete.html', {
+        'objet': produit,
+        'cancel_url': 'boutique:produit_list',
+    })
 
 
-def produit_import_csv(request):
-    """
-    Import CSV — colonnes attendues :
-    nom, date_peremption (YYYY-MM-DD), marque, prix, id_categorie
-    """
-    form = ImportCSVForm(request.POST or None, request.FILES or None)
+def produit_import(request):
+    """Import de produits par fichier CSV."""
+    form = ProduitImportForm(request.POST or None, request.FILES or None)
+    erreurs = []
+    nb_ok = 0
+
     if request.method == 'POST' and form.is_valid():
         fichier = request.FILES['fichier_csv']
         decoded = fichier.read().decode('utf-8')
         reader = csv.DictReader(io.StringIO(decoded))
-        nb_importes = 0
-        erreurs = []
 
         for i, row in enumerate(reader, start=2):
             try:
-                categorie = Categorie.objects.get(pk=int(row['id_categorie']))
+                nom_cat = row.get('categorie_nom', '').strip()
+                categorie = None
+                if nom_cat:
+                    categorie, _ = Categorie.objects.get_or_create(nom=nom_cat)
+
                 Produit.objects.create(
-                    nom=row['nom'],
-                    date_peremption=row['date_peremption'] or None,
-                    marque=row.get('marque', ''),
-                    prix=float(row['prix']),
-                    id_categorie=categorie,
+                    nom=row['nom'].strip(),
+                    marque=row.get('marque', '').strip(),
+                    prix=row['prix'].strip(),
+                    date_peremption=row.get('date_peremption', '').strip() or None,
+                    categorie=categorie,
                 )
-                nb_importes += 1
-            except Categorie.DoesNotExist:
-                erreurs.append(f"Ligne {i} : catégorie id={row['id_categorie']} introuvable.")
+                nb_ok += 1
             except Exception as e:
                 erreurs.append(f"Ligne {i} : {e}")
 
-        if nb_importes:
-            messages.success(request, f'{nb_importes} produit(s) importé(s) avec succès !')
-        for err in erreurs:
-            messages.warning(request, err)
-        return redirect('produit_list')
+        if nb_ok:
+            messages.success(request, f"{nb_ok} produit(s) importé(s).")
+        if erreurs:
+            messages.warning(request, f"{len(erreurs)} ligne(s) ignorée(s).")
 
-    return render(request, 'boutique/produit/import_csv.html', {'form': form})
+        if not erreurs:
+            return redirect('boutique:produit_list')
+
+    return render(request, 'boutique/produit_import.html', {
+        'form': form,
+        'erreurs': erreurs,
+    })
 
 
-# ════════════════════════════════════════
-#             CRUD CLIENTS
-# ════════════════════════════════════════
+# ════════════════════════════════════════════════════
+#  CLIENT — CRUD
+# ════════════════════════════════════════════════════
 
 def client_list(request):
     clients = Client.objects.all()
-    return render(request, 'boutique/categorie/list.html', {'clients': clients})
+    return render(request, 'boutique/client_list.html', {'clients': clients})
 
 
 def client_detail(request, pk):
     client = get_object_or_404(Client, pk=pk)
     commandes = client.commandes.prefetch_related('lignes__produit').all()
-    return render(request, 'boutique/client/detail.html', {
-        'client': client, 'commandes': commandes
+    return render(request, 'boutique/client_detail.html', {
+        'client': client,
+        'commandes': commandes,
     })
 
 
 def client_create(request):
     form = ClientForm(request.POST or None)
     if form.is_valid():
-        form.save()
-        messages.success(request, 'Client créé avec succès !')
-        return redirect('client_list')
-    return render(request, 'boutique/client/client_xform.html', {
-        'form': form, 'titre': 'Ajouter un client', 'bouton': 'Créer'
-    })
+        client = form.save()
+        messages.success(request, f"Client « {client} » créé avec succès.")
+        return redirect('boutique:client_list')
+    return render(request, 'boutique/client_form.html', {'form': form, 'title': 'Nouveau client'})
 
 
 def client_update(request, pk):
@@ -164,29 +177,30 @@ def client_update(request, pk):
     form = ClientForm(request.POST or None, instance=client)
     if form.is_valid():
         form.save()
-        messages.success(request, 'Client modifié avec succès !')
-        return redirect('client_list')
-    return render(request, 'boutique/client/form.html', {
-        'form': form, 'titre': 'Modifier le client', 'bouton': 'Enregistrer'
-    })
+        messages.success(request, f"Client « {client} » mis à jour.")
+        return redirect('boutique:client_list')
+    return render(request, 'boutique/client_form.html', {'form': form, 'title': 'Modifier le client'})
 
 
 def client_delete(request, pk):
     client = get_object_or_404(Client, pk=pk)
     if request.method == 'POST':
         client.delete()
-        messages.success(request, 'Client supprimé.')
-        return redirect('client_list')
-    return render(request, 'boutique/client/confirm_delete.html', {'client': client})
+        messages.warning(request, "Client supprimé.")
+        return redirect('boutique:client_list')
+    return render(request, 'boutique/confirm_delete.html', {
+        'objet': client,
+        'cancel_url': 'boutique:client_list',
+    })
 
 
-# ════════════════════════════════════════
-#           CRUD COMMANDES
-# ════════════════════════════════════════
+# ════════════════════════════════════════════════════
+#  COMMANDE — CRUD
+# ════════════════════════════════════════════════════
 
 def commande_list(request):
     commandes = Commande.objects.select_related('client').prefetch_related('lignes__produit').all()
-    return render(request, 'boutique/commande/list.html', {'commandes': commandes})
+    return render(request, 'boutique/commande_list.html', {'commandes': commandes})
 
 
 def commande_detail(request, pk):
@@ -194,7 +208,7 @@ def commande_detail(request, pk):
         Commande.objects.select_related('client').prefetch_related('lignes__produit'),
         pk=pk
     )
-    return render(request, 'boutique/commande/detail.html', {'commande': commande})
+    return render(request, 'boutique/commande_detail.html', {'commande': commande})
 
 
 def commande_create(request):
@@ -207,13 +221,15 @@ def commande_create(request):
             formset = LigneCommandeFormSet(request.POST, instance=commande)
             if formset.is_valid():
                 formset.save()
-                messages.success(request, f'Commande #{commande.pk} créée !')
-                return redirect('commande_detail', pk=commande.pk)
+                messages.success(request, f"Commande #{commande.pk} créée.")
+                return redirect('boutique:commande_detail', pk=commande.pk)
             else:
-                raise Exception("Lignes invalides")
+                raise Exception("Formset invalide – rollback")
 
-    return render(request, 'boutique/commande/form.html', {
-        'form': form, 'formset': formset, 'titre': 'Nouvelle commande'
+    return render(request, 'boutique/commande_form.html', {
+        'form': form,
+        'formset': formset,
+        'title': 'Nouvelle commande',
     })
 
 
@@ -226,11 +242,13 @@ def commande_update(request, pk):
         with transaction.atomic():
             form.save()
             formset.save()
-        messages.success(request, f'Commande #{commande.pk} modifiée !')
-        return redirect('commande_detail', pk=commande.pk)
+        messages.success(request, f"Commande #{commande.pk} mise à jour.")
+        return redirect('boutique:commande_detail', pk=commande.pk)
 
-    return render(request, 'boutique/commande/form.html', {
-        'form': form, 'formset': formset, 'titre': f'Modifier commande #{commande.pk}'
+    return render(request, 'boutique/commande_form.html', {
+        'form': form,
+        'formset': formset,
+        'title': f'Modifier commande #{commande.pk}',
     })
 
 
@@ -238,9 +256,12 @@ def commande_delete(request, pk):
     commande = get_object_or_404(Commande, pk=pk)
     if request.method == 'POST':
         commande.delete()
-        messages.success(request, 'Commande supprimée.')
-        return redirect('commande_list')
-    return render(request, 'boutique/commande/confirm_delete.html', {'commande': commande})
+        messages.warning(request, "Commande supprimée.")
+        return redirect('boutique:commande_list')
+    return render(request, 'boutique/confirm_delete.html', {
+        'objet': commande,
+        'cancel_url': 'boutique:commande_list',
+    })
 
 
 def commande_fiche(request, pk):
@@ -248,4 +269,4 @@ def commande_fiche(request, pk):
         Commande.objects.select_related('client').prefetch_related('lignes__produit'),
         pk=pk
     )
-    return render(request, 'boutique/commande/fiche.html', {'commande': commande})
+    return render(request, 'boutique/commande_fiche.html', {'commande': commande})
