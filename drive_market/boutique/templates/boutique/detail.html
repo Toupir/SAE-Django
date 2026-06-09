@@ -1,0 +1,52 @@
+{% extends 'boutique/base.html' %}
+{% block title %}{{ client }}{% endblock %}
+{% block content %}
+
+<h1>Client : {{ client }}</h1>
+<p>
+  <a href="{% url 'client_update' client.pk %}">Modifier</a> |
+  <a href="{% url 'client_delete' client.pk %}">Supprimer</a> |
+  <a href="{% url 'client_list' %}">Retour à la liste</a>
+</p>
+
+<h2>Informations</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr><th>N° client</th><td>{{ client.pk }}</td></tr>
+  <tr><th>Nom</th><td>{{ client.nom }}</td></tr>
+  <tr><th>Prénom</th><td>{{ client.prenom }}</td></tr>
+  <tr><th>Date d'inscription</th><td>{{ client.date_inscription }}</td></tr>
+  <tr><th>Adresse</th><td>{{ client.adresse }}</td></tr>
+</table>
+
+<h2>Commandes</h2>
+<p><a href="{% url 'commande_create' %}">+ Nouvelle commande</a></p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>N°</th>
+      <th>Date</th>
+      <th>Articles</th>
+      <th>Total</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for commande in commandes %}
+    <tr>
+      <td>{{ commande.pk }}</td>
+      <td>{{ commande.date }}</td>
+      <td>{{ commande.lignes.count }}</td>
+      <td>{{ commande.total }} €</td>
+      <td>
+        <a href="{% url 'commande_detail' commande.pk %}">Voir</a> |
+        <a href="{% url 'commande_fiche' commande.pk %}">Fiche</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">Aucune commande.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'boutique/base.html' %}
+{% block title %}Importer des produits{% endblock %}
+{% block content %}
+
+<h1>Importer des produits par fichier CSV</h1>
+
+<h2>Format attendu</h2>
+<p>Fichier CSV encodé en UTF-8, séparateur virgule, première ligne = en-têtes.</p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr><th>Colonne</th><th>Obligatoire</th><th>Description</th><th>Exemple</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>nom</td><td>Oui</td><td>Nom du produit</td><td>Lait demi-écrémé</td></tr>
+    <tr><td>date_peremption</td><td>Non</td><td>Format AAAA-MM-JJ</td><td>2025-12-31</td></tr>
+    <tr><td>marque</td><td>Non</td><td>Marque du produit</td><td>Lactel</td></tr>
+    <tr><td>prix</td><td>Oui</td><td>Point comme décimal</td><td>1.29</td></tr>
+    <tr><td>id_categorie</td><td>Oui</td><td>ID d'une catégorie existante</td><td>2</td></tr>
+  </tbody>
+</table>
+
+<h2>Exemple de fichier</h2>
+<pre>nom,date_peremption,marque,prix,id_categorie
+Lait demi-écrémé,2025-12-31,Lactel,1.29,2
+Jus d'orange,2025-10-15,Tropicana,2.49,1
+Eau minérale,,Evian,0.49,3</pre>
+
+<hr>
+
+<h2>Choisir un fichier</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <p>
+    <label for="{{ form.fichier_csv.id_for_label }}">Fichier CSV :</label><br>
+    {{ form.fichier_csv }}
+    {% for err in form.fichier_csv.errors %}<br><span>Erreur : {{ err }}</span>{% endfor %}
+  </p>
+  <p>
+    <input type="submit" value="Importer">
+    <a href="{% url 'produit_list' %}">Annuler</a>
+  </p>
+</form>
+
+{% endblock %}

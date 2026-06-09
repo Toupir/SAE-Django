@@ -1,62 +1,62 @@
 from django.db import models
 
 
-# ─────────────────────────────────────────────
-# Catégorie de produit
-# ─────────────────────────────────────────────
 class Categorie(models.Model):
+    id_categorie = models.AutoField(primary_key=True)
     nom = models.CharField(max_length=100)
-    descriptif = models.TextField(blank=True)
+    descriptif = models.TextField(blank=True, null=True)
 
     class Meta:
-        verbose_name = "Catégorie"
+        db_table = 'categorie'
+        verbose_name = 'Catégorie'
+        verbose_name_plural = 'Catégories'
 
     def __str__(self):
         return self.nom
 
 
-# ─────────────────────────────────────────────
-# Produit
-# ─────────────────────────────────────────────
 class Produit(models.Model):
-    nom = models.CharField(max_length=200)
+    id_produit = models.AutoField(primary_key=True)
+    nom = models.CharField(max_length=150)
+    date_peremption = models.DateField(blank=True, null=True)
+    photo = models.ImageField(upload_to='produits/', blank=True, null=True)
     marque = models.CharField(max_length=100, blank=True)
     prix = models.DecimalField(max_digits=8, decimal_places=2)
-    date_peremption = models.DateField(null=True, blank=True)
-    photo = models.ImageField(upload_to='produits/', null=True, blank=True)
-    categorie = models.ForeignKey(
+    id_categorie = models.ForeignKey(
         Categorie,
         on_delete=models.SET_NULL,
         null=True,
-        related_name='produits'
+        blank=True,
+        related_name='produits',
+        db_column='id_categorie'
     )
 
+    class Meta:
+        db_table = 'produit'
+        verbose_name = 'Produit'
+        verbose_name_plural = 'Produits'
+
     def __str__(self):
-        return f"{self.nom} ({self.marque})"
+        return self.nom
 
 
-# ─────────────────────────────────────────────
-# Client
-# ─────────────────────────────────────────────
 class Client(models.Model):
-    # numéro_client = PK auto Django (id)
+    # numero_client = pk auto (id)
     nom = models.CharField(max_length=100)
     prenom = models.CharField(max_length=100)
     date_inscription = models.DateField(auto_now_add=True)
     adresse = models.TextField()
 
     class Meta:
+        db_table = 'client'
         ordering = ['nom', 'prenom']
 
     def __str__(self):
         return f"{self.prenom} {self.nom}"
 
 
-# ─────────────────────────────────────────────
-# Commande
-# ─────────────────────────────────────────────
 class Commande(models.Model):
-    # numéro_commande = PK auto Django (id)
+    # numero_commande = pk auto (id)
     client = models.ForeignKey(
         Client,
         on_delete=models.CASCADE,
@@ -64,8 +64,7 @@ class Commande(models.Model):
     )
     date = models.DateField(auto_now_add=True)
 
-    # Relation M2M déclarée ici (lecture pratique),
-    # mais gérée VIA la table LigneCommande
+    # Relation M2M vers Produit via LigneCommande
     produits = models.ManyToManyField(
         Produit,
         through='LigneCommande',
@@ -73,23 +72,18 @@ class Commande(models.Model):
     )
 
     class Meta:
+        db_table = 'commande'
         ordering = ['-date']
 
     def total(self):
-        """Calcule le coût total de la commande."""
-        return sum(
-            ligne.produit.prix * ligne.quantite
-            for ligne in self.lignes.all()
-        )
+        return sum(ligne.sous_total() for ligne in self.lignes.all())
 
     def __str__(self):
-        return f"Commande #{self.pk} – {self.client} – {self.date}"
+        return f"Commande #{self.pk} — {self.client} — {self.date}"
 
 
-# ─────────────────────────────────────────────
-# LigneCommande  ← table intermédiaire M2M
-# ─────────────────────────────────────────────
 class LigneCommande(models.Model):
+    # Table intermédiaire M2M avec quantité
     commande = models.ForeignKey(
         Commande,
         on_delete=models.CASCADE,
@@ -103,12 +97,11 @@ class LigneCommande(models.Model):
     quantite = models.PositiveIntegerField(default=1)
 
     class Meta:
-        # Empêche d'avoir deux fois le même produit dans une commande
+        db_table = 'ligne_commande'
         unique_together = ('commande', 'produit')
 
     def sous_total(self):
         return self.produit.prix * self.quantite
 
     def __str__(self):
-        return f"{self.quantite}x {self.produit} → {self.commande}"
-
+        return f"{self.quantite} x {self.produit} → {self.commande}"
