@@ -8,9 +8,6 @@ class Categorie(models.Model):
     nom = models.CharField(max_length=100)
     descriptif = models.TextField(blank=True)
 
-    class Meta:
-        verbose_name = "Catégorie"
-
     def __str__(self):
         return self.nom
 
