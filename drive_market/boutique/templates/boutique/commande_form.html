@@ -1,0 +1,90 @@
+{% extends "boutique/base.html" %}
+{% block title %}{{ title }} — Drive Market{% endblock %}
+
+{% block content %}
+
+<h1>{{ title }}</h1>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+
+  <h2>Client</h2>
+  <p>
+    <label for="{{ form.client.id_for_label }}">Client :</label><br>
+    {{ form.client }}
+    {% for err in form.client.errors %}
+      <br><span>Erreur : {{ err }}</span>
+    {% endfor %}
+  </p>
+
+  <h2>Produits commandés</h2>
+
+  {{ formset.management_form }}
+
+  <table border="1" cellpadding="6" cellspacing="0" id="lignes-table">
+    <thead>
+      <tr>
+        <th>Produit</th>
+        <th>Quantité</th>
+        <th>Supprimer</th>
+      </tr>
+    </thead>
+    <tbody id="lignes-container">
+      {% for ligne_form in formset %}
+      <tr class="ligne-row">
+        <td>
+          {{ ligne_form.id }}
+          {{ ligne_form.produit }}
+          {% for err in ligne_form.produit.errors %}
+            <br><span>Erreur : {{ err }}</span>
+          {% endfor %}
+        </td>
+        <td>
+          {{ ligne_form.quantite }}
+          {% for err in ligne_form.quantite.errors %}
+            <br><span>Erreur : {{ err }}</span>
+          {% endfor %}
+        </td>
+        <td>
+          {% if formset.can_delete %}
+            {{ ligne_form.DELETE }} Retirer
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p>
+    <button type="button" id="add-ligne">+ Ajouter un produit</button>
+  </p>
+
+  <p>
+    <input type="submit" value="Enregistrer la commande">
+    <a href="{% url 'boutique:commande_list' %}">Annuler</a>
+  </p>
+</form>
+
+<script>
+document.getElementById('add-ligne').addEventListener('click', function () {
+  const container = document.getElementById('lignes-container');
+  const totalForms = document.getElementById('id_lignes-TOTAL_FORMS');
+  const idx = parseInt(totalForms.value);
+  const first = container.querySelector('.ligne-row');
+  const clone = first.cloneNode(true);
+
+  clone.innerHTML = clone.innerHTML
+    .replace(/lignes-\d+-/g, 'lignes-' + idx + '-')
+    .replace(/id_lignes-\d+-/g, 'id_lignes-' + idx + '-');
+
+  clone.querySelectorAll('input[type=number]').forEach(el => el.value = 1);
+  clone.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+  clone.querySelectorAll('input[type=checkbox]').forEach(el => el.checked = false);
+  clone.querySelectorAll('input[type=hidden]').forEach(el => el.value = '');
+
+  container.appendChild(clone);
+  totalForms.value = idx + 1;
+});
+</script>
+
+{% endblock %}

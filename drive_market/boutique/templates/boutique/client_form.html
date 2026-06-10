@@ -1,0 +1,49 @@
+{% extends "boutique/base.html" %}
+{% block title %}{{ title }} — Drive Market{% endblock %}
+
+{% block content %}
+
+<h1>{{ title }}</h1>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+
+  <p>
+    <label for="{{ form.nom.id_for_label }}">Nom :</label><br>
+    <input type="text"
+           name="{{ form.nom.html_name }}"
+           id="{{ form.nom.id_for_label }}"
+           value="{{ form.nom.value|default:'' }}">
+    {% for err in form.nom.errors %}
+      <br><span>Erreur : {{ err }}</span>
+    {% endfor %}
+  </p>
+
+  <p>
+    <label for="{{ form.prenom.id_for_label }}">Prénom :</label><br>
+    <input type="text"
+           name="{{ form.prenom.html_name }}"
+           id="{{ form.prenom.id_for_label }}"
+           value="{{ form.prenom.value|default:'' }}">
+    {% for err in form.prenom.errors %}
+      <br><span>Erreur : {{ err }}</span>
+    {% endfor %}
+  </p>
+
+  <p>
+    <label for="{{ form.adresse.id_for_label }}">Adresse :</label><br>
+    <textarea name="{{ form.adresse.html_name }}"
+              id="{{ form.adresse.id_for_label }}"
+              rows="3" cols="40">{{ form.adresse.value|default:'' }}</textarea>
+    {% for err in form.adresse.errors %}
+      <br><span>Erreur : {{ err }}</span>
+    {% endfor %}
+  </p>
+
+  <p>
+    <input type="submit" value="Enregistrer">
+    <a href="{% url 'boutique:client_list' %}">Annuler</a>
+  </p>
+</form>
+
+{% endblock %}

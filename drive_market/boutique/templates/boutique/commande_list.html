@@ -1,0 +1,45 @@
+{% extends "boutique/base.html" %}
+{% block title %}Commandes — Drive Market{% endblock %}
+
+{% block content %}
+
+<h1>Liste des commandes</h1>
+<p><a href="{% url 'boutique:commande_create' %}">+ Nouvelle commande</a></p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>N° commande</th>
+      <th>Client</th>
+      <th>Date</th>
+      <th>Nb articles</th>
+      <th>Total</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for commande in commandes %}
+    <tr>
+      <td>{{ commande.pk }}</td>
+      <td>
+        <a href="{% url 'boutique:client_detail' commande.client.pk %}">{{ commande.client }}</a>
+      </td>
+      <td>{{ commande.date }}</td>
+      <td>{{ commande.lignes.count }}</td>
+      <td>{{ commande.total }} €</td>
+      <td>
+        <a href="{% url 'boutique:commande_detail' commande.pk %}">Voir</a> |
+        <a href="{% url 'boutique:commande_fiche' commande.pk %}">Fiche</a> |
+        <a href="{% url 'boutique:commande_update' commande.pk %}">Modifier</a> |
+        <a href="{% url 'boutique:commande_delete' commande.pk %}">Supprimer</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6">Aucune commande enregistrée.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

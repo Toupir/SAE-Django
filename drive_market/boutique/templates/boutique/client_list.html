@@ -1,0 +1,42 @@
+{% extends "boutique/base.html" %}
+{% block title %}Clients — Drive Market{% endblock %}
+
+{% block content %}
+
+<h1>Liste des clients</h1>
+<p><a href="{% url 'boutique:client_create' %}">+ Nouveau client</a></p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>N° client</th>
+      <th>Nom</th>
+      <th>Prénom</th>
+      <th>Date inscription</th>
+      <th>Adresse</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for client in clients %}
+    <tr>
+      <td>{{ client.pk }}</td>
+      <td>{{ client.nom }}</td>
+      <td>{{ client.prenom }}</td>
+      <td>{{ client.date_inscription }}</td>
+      <td>{{ client.adresse }}</td>
+      <td>
+        <a href="{% url 'boutique:client_detail' client.pk %}">Voir</a> |
+        <a href="{% url 'boutique:client_update' client.pk %}">Modifier</a> |
+        <a href="{% url 'boutique:client_delete' client.pk %}">Supprimer</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6">Aucun client enregistré.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

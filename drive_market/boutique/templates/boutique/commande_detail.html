@@ -1,0 +1,61 @@
+{% extends "boutique/base.html" %}
+{% block title %}Commande #{{ commande.pk }} — Drive Market{% endblock %}
+
+{% block content %}
+
+<h1>Commande #{{ commande.pk }}</h1>
+
+<p>
+  <a href="{% url 'boutique:commande_fiche' commande.pk %}">Fiche imprimable</a> |
+  <a href="{% url 'boutique:commande_update' commande.pk %}">Modifier</a> |
+  <a href="{% url 'boutique:commande_delete' commande.pk %}">Supprimer</a> |
+  <a href="{% url 'boutique:commande_list' %}">Retour à la liste</a>
+</p>
+
+<h2>Informations</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr>
+    <th>N° commande</th>
+    <td>{{ commande.pk }}</td>
+  </tr>
+  <tr>
+    <th>Client</th>
+    <td><a href="{% url 'boutique:client_detail' commande.client.pk %}">{{ commande.client }}</a></td>
+  </tr>
+  <tr>
+    <th>Date</th>
+    <td>{{ commande.date }}</td>
+  </tr>
+</table>
+
+<h2>Produits</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Produit</th>
+      <th>Marque</th>
+      <th>Prix unitaire</th>
+      <th>Quantité</th>
+      <th>Sous-total</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for ligne in commande.lignes.all %}
+    <tr>
+      <td>{{ ligne.produit.nom }}</td>
+      <td>{{ ligne.produit.marque }}</td>
+      <td>{{ ligne.produit.prix }} €</td>
+      <td>{{ ligne.quantite }}</td>
+      <td>{{ ligne.sous_total }} €</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr>
+      <th colspan="4" align="right">TOTAL</th>
+      <td><strong>{{ commande.total }} €</strong></td>
+    </tr>
+  </tfoot>
+</table>
+
+{% endblock %}
