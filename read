@@ -1,15 +1,13 @@
-# README – SAE Django Drive Market
-
 ## Présentation du projet
 
-Ce projet a été réalisé dans le cadre d’une SAE autour du développement d’une application web avec Django et MariaDB.
+Ce projet a été réalisé à l'aide d’une application web avec Django et MariaDB.
 
 L’application reproduit le fonctionnement simplifié d’un service de Drive permettant aux clients de consulter des produits et de passer des commandes.
 
 Le projet repose sur une architecture client/serveur avec deux machines virtuelles Debian 13 :
 
-* Une VM dédiée à la base de données MariaDB
-* Une VM dédiée à l’application Django
+* Une VM pour base de données MariaDB
+* Une VM pour l’application Django
 
 ---
 
@@ -29,13 +27,6 @@ Le projet repose sur une architecture client/serveur avec deux machines virtuell
 ## VM_DB
 
 Serveur de base de données MariaDB.
-
-Rôle :
-
-* stockage des données SQL
-* gestion des tables et relations
-* accès distant pour Django
-
 Adresse IP réseau interne :
 192.168.10.10
 
@@ -45,24 +36,14 @@ Adresse IP réseau interne :
 
 Serveur applicatif Django.
 
-Rôle :
-
-* hébergement du site web
-* exécution de Django
-* interface administrateur
-* communication avec MariaDB
-
 Adresse IP réseau interne :
 192.168.10.20
 
-Adresse Host-Only :
+accés par pont:
 192.168.56.102
 
 Accès au site :
 http://192.168.56.102:8000
-
-Accès administration :
-http://192.168.56.102:8000/admin/
 
 ---
 
@@ -88,11 +69,6 @@ Chaque produit contient :
 * prix
 * catégorie
 
-Fonctionnalités :
-
-* CRUD complet
-* import CSV
-
 ---
 
 ## Gestion des clients
@@ -104,10 +80,6 @@ Chaque client contient :
 * prénom
 * adresse
 * date d’inscription
-
-Fonctionnalités :
-
-* CRUD complet
 
 ---
 
@@ -138,38 +110,8 @@ gestiondrive
 Utilisateur SQL :
 django
 
----
-
-# Lancement du projet
-
-## 1. Démarrer les VM
-
-Démarrer :
-
-* VM_DB
-* VM_APP
-
----
-
-## 2. Lancer Django
-
-Dans la VM_APP :
-
-```bash
-cd ~/Downloads/SAE-Django-drive-market-fusion/drive_market
-source venv/bin/activate
-python manage.py runserver 0.0.0.0:8000
-```
-
----
-
-# Compte administrateur Django
-
-Utilisateur :
+mot de passe:
 toto
-
-Le mot de passe correspond à celui défini lors de la création du superuser.
-
 ---
 
 # Structure réseau VirtualBox
@@ -186,16 +128,8 @@ Internal Network (intnet)
 
 ## Adaptateur 3
 
-Host-Only Adapter
-→ accès au site depuis Windows
-
----
-
-# Auteurs
-
-* Koch Vincent
-* Prevot Justin
-* Dfil Ayoub
+Accés par pont
+→ communication VM_APP ↔ à l'exterieur
 
 ---
 
