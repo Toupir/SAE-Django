@@ -1,0 +1,5 @@
+CREATE DATABASE gestiondrive; 
+CREATE USER 'django'@'%' IDENTIFIED BY 'toto'; 
+GRANT ALL PRIVILEGES ON gestiondrive.* TO 'django'@'%'; 
+FLUSH PRIVILEGES; 
+EXIT;
